@@ -1,0 +1,7 @@
+TEAM_ID=
+
+PRODUCT_NAME=ArenaFlow-CMP
+PRODUCT_BUNDLE_IDENTIFIER=com.jght.sjrqromx.business.sports.arena_flow_cmp.ArenaFlow-CMP$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0
