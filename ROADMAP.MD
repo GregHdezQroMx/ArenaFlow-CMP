@@ -1,32 +1,41 @@
-# 🗺️ ArenaFlow-CMP Roadmap
+# 🗺️ ArenaFlow-CMP Execution Roadmap
 
-This document outlines the development phases for the next-generation Fan App.
+This Roadmap defines the technical sequence to build the Fan Experience using Clean Architecture and CMP.
 
-## Phase 1: Foundations & Architecture (Completed) ✅
-- [x] Initial Compose Multiplatform project setup (JetBrains Wizard).
-- [x] Modular structure and Clean Architecture layer definition.
-- [ ] Dependency Injection configuration using **Koin**.
-- [ ] Theme system implementation (Navy & Gold - Premium Branding).
+## 🟢 Phase 1: Core Foundation & Modularization (COMPLETED) ✅
+- [x] Initial project setup (JetBrains Wizard).
+- [x] Modules declared: `:composeApp`, `:feature-auth`, `:feature-spatial`, and `:feature-payments`.
+- [x] Global dependency configuration (Koin, Compose, UWB, Biometrics) in `libs.versions.toml`.
+- [x] Android permissions (UWB, Bluetooth) and Application class registration.
+- [x] Basic project documentation (`README.md`, `ROADMAP.MD`).
 
-## Phase 2: Identity & Security (In Progress) 🛠️
-- [ ] Implement the `:feature-auth` module.
-- [ ] Integrate `androidx.biometric` for identity verification.
-- [ ] Design Digital Ticket UI with dynamic QR codes.
-- [ ] Simulate authentication states using **StateFlow**.
+## 🟡 Phase 2: Domain Layer (The Contract) 🛠️
+*Goal: Define business rules without framework dependencies.*
+- [ ] **Spatial Module**: Define `SpatialRepository` interface and `UwbPosition` model.
+- [ ] **Auth Module**: Define `AuthRepository` interface and `AuthState` states.
+- [ ] **Payments Module**: Define `PaymentRepository` interface and transaction models.
 
-## Phase 3: Spatial Connectivity (UWB/BLE) 📡
-- [ ] Implement `SpatialManager` within the `:feature-spatial` module.
-- [ ] Configure proximity permissions and hardware scanning.
-- [ ] Develop **Angle of Arrival (AoA)** logic to guide users to their seats.
-- [ ] Create a "Seat Compass" UI in Compose for indoor navigation.
+## 🟠 Phase 3: Data Layer & Frameworks (Hardware & SDKs)
+*Goal: Implement contracts using real APIs.*
+- [ ] **UWB Implementation**: `AndroidSpatialRepository` using `androidx.core.uwb`.
+- [ ] **Biometrics Implementation**: `AndroidAuthRepository` using `androidx.biometric`.
+- [ ] **Stripe Simulation**: Implement mock/real payment SDK logic.
 
-## Phase 4: Atomic Payments & Ticketing 💳
-- [ ] Integrate Stripe SDK into the `:feature-payments` module.
-- [ ] Develop a ticket purchase flow with atomic confirmation.
-- [ ] Implement local persistence (Room) for offline ticket access in stadiums.
-- [ ] Design network error handling and automatic retry logic.
+## 🔵 Phase 4: Dependency Injection (The Glue)
+*Goal: Connect Domain and Data using Koin.*
+- [ ] Per-feature `KoinModule` configuration.
+- [ ] `expect/actual` implementation for platform modules (Android/iOS).
+- [ ] Initialization in `ArenaApplication` (Android).
 
-## Phase 5: Optimization & Scalability ⚡
-- [ ] Performance testing and memory profiling (BLE/UWB leak prevention).
-- [ ] Device fragmentation handling (UI optimization for Samsung/Pixel devices).
-- [ ] Technical documentation and integration guide for iOS cross-functional teams.
+## 🟣 Phase 5: Presentation Layer (UI & StateFlow)
+*Goal: Reactivity and user experience.*
+- [ ] **ViewModels**: Implement `SpatialViewModel`, `AuthViewModel` with StateFlow.
+- [ ] **UI Components**:
+    - [ ] `SeatCompassScreen` (UWB Compass).
+    - [ ] `AuthScreen` (Biometrics).
+    - [ ] `PaymentCheckout` (Stripe UI).
+
+## ⚪ Phase 6: Integration & Polish
+- [ ] Inter-feature navigation.
+- [ ] Global error handling and loading states.
+- [ ] Technical architecture documentation.
