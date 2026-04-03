@@ -7,7 +7,8 @@ Designed for modern stadiums, it integrates cutting-edge technologies like Ultra
 - **Spatial Connectivity**: High-precision indoor navigation using UWB and BLE to guide fans to their seats.
 - **Biometric Security**: Secure and fast ticket authorization via Face/Fingerprint ID.
 - **Atomic Payments**: Integrated snack and merchandise purchases with Stripe SDK.
-- **Clean Architecture**: Multi-module architecture (Domain, Data, UI) for scalability and testability.
+- **Event & Ticket Management**: Real-time access to stadium events and digital primary tickets.
+- **Enterprise-Ready Architecture**: Multi-module shared core with Feature-by-Package organization, ready for Admin Dashboards and Server-side integration.
 
 ## 🛠️ Tech Stack
 - **UI**: Jetpack Compose Multiplatform.
@@ -17,10 +18,12 @@ Designed for modern stadiums, it integrates cutting-edge technologies like Ultra
 - **Hardware**: `androidx.core.uwb`, `androidx.biometric`.
 
 ## 🏗️ Project Structure
-- `:composeApp`: The main UI module and entry point.
-- `:feature-spatial`: UWB and BLE scanning logic for seat discovery.
-- `:feature-auth`: Identity management and biometric ticket validation.
-- `:feature-payments`: Simulation of the Stripe-powered commerce flow.
+- `:composeApp`: The main UI module and entry point for Android and iOS.
+- `:shared`: The central business core containing all feature logic:
+    - `auth`: Identity and Biometrics.
+    - `events`: Ticket and Stadium Event management.
+    - `spatial`: UWB and BLE scanning logic for seat discovery.
+    - `payments`: Stripe-powered commerce flow and order management.
 
 ## 🗺️ Roadmap
 See [ROADMAP.MD](ROADMAP.MD) for the detailed execution plan and current development phase.

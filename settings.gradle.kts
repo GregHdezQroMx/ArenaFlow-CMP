@@ -29,6 +29,4 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
-include(":feature-spatial")
-include(":feature-auth")
-include(":feature-payments")
+include(":shared")

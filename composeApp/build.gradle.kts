@@ -32,9 +32,7 @@ kotlin {
             implementation(libs.koin.android)
         }
         commonMain.dependencies {
-            implementation(project(":feature-spatial"))
-            implementation(project(":feature-auth"))
-            implementation(project(":feature-payments"))
+            implementation(project(":shared"))
 
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
